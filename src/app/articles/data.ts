@@ -30,8 +30,8 @@ export const articles: Article[] = [
     date: "2026-12-29",
     readMinutes: 5,
     clip: {
-      label: "ดูคลิป Cadence บน Facebook",
-      href: "https://www.facebook.com/share/v/1VRsbk49Gm/",
+      label: "ดูคลิป Cadence บน TikTok",
+      href: "https://www.tiktok.com/@tawanstore/video/7720657478211652865",
     },
     blocks: [
       {
