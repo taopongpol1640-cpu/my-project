@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { articles, formatThaiDate } from "./articles/data";
 import { channel, clips, latestVideos, topics } from "./channel";
+import { gear } from "./gear/data";
+import { GearCard } from "./gear/gear-card";
 import { TikTokEmbed, YouTubeEmbed } from "./video-embed";
 
 export default function Home() {
@@ -96,6 +98,31 @@ export default function Home() {
               </a>
             ))}
           </div>
+        </section>
+      )}
+
+      {/* Gear */}
+      {gear.length > 0 && (
+        <section id="gear" className="mx-auto w-full max-w-5xl px-6 pt-20">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-bold">ของที่ใช้จริง</h2>
+              <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+                อุปกรณ์วิ่งที่รีวิวในช่อง
+              </p>
+            </div>
+            <Link href="/gear" className="shrink-0 font-semibold text-orange-600 hover:underline">
+              ทั้งหมด →
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {gear.slice(0, 3).map((item) => (
+              <GearCard key={item.name} item={item} />
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-zinc-500">
+            บางลิงก์เป็นลิงก์ affiliate ช่องจะได้ค่าคอมมิชชันเล็กน้อยโดยคุณจ่ายราคาเท่าเดิม
+          </p>
         </section>
       )}
 
