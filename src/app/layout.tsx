@@ -10,8 +10,18 @@ const prompt = Prompt({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(channel.siteUrl),
   title: `${channel.name} | ${channel.tagline}`,
   description: channel.intro,
+  openGraph: {
+    title: `${channel.name} | ${channel.tagline}`,
+    description: channel.intro,
+    url: "/",
+    siteName: channel.name,
+    locale: "th_TH",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
