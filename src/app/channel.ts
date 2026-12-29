@@ -44,13 +44,13 @@ export const topics = [
 export const clips = [
   {
     platform: "Facebook",
-    title: "คลิปยอดนิยม #1",
+    title: "วิ่ง 5K ครั้งแรก",
     views: "",
     href: "https://www.facebook.com/share/v/1VRsbk49Gm/",
   },
   {
     platform: "Facebook",
-    title: "คลิปยอดนิยม #2",
+    title: "รีวิวรองเท้าวิ่ง",
     views: "",
     href: "https://www.facebook.com/share/r/1DfcqhVj75/",
   },
