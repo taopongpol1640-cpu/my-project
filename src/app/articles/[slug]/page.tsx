@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { channel } from "../../channel";
 import { articles, formatThaiDate, getArticle, type Block } from "../data";
+import { RiegelCalculator } from "../riegel-calculator";
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -41,6 +42,8 @@ function BlockView({ block }: { block: Block }) {
           {block.text}
         </p>
       );
+    case "calculator":
+      return <RiegelCalculator />;
     case "ul":
     case "ol": {
       const List = block.type;
