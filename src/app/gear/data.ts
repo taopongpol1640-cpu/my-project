@@ -17,7 +17,7 @@ export const gear: GearItem[] = [
   {
     name: "Black Shark RUN",
     category: "นาฬิกาวิ่ง",
-    note: "นาฬิกาวิ่งที่รีวิวในช่อง ดูคลิปรีวิวเต็ม ๆ ก่อนตัดสินใจได้เลย",
+    note: "เบา ใส่วิ่งยาวไม่รำคาญ แบตอึด",
     image: "/gear/black-shark-run.jpg",
     buyLabel: "ดูราคาที่ Shopee",
     buyHref: "https://s.shopee.co.th/8poUjjCoC1",
