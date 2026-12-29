@@ -1,4 +1,4 @@
-import { channel, topics } from "./channel";
+import { channel, clips, topics } from "./channel";
 
 export default function Home() {
   const socials = channel.socials.filter((s) => s.href);
@@ -18,10 +18,10 @@ export default function Home() {
           <p className="max-w-2xl text-lg text-white/90">{channel.intro}</p>
           <div className="flex flex-wrap gap-3 pt-2">
             <a
-              href="#topics"
+              href={clips.length > 0 ? "#clips" : "#topics"}
               className="rounded-full bg-white px-6 py-3 font-semibold text-orange-600 transition hover:bg-orange-50"
             >
-              ดูเนื้อหาในช่อง
+              {clips.length > 0 ? "ดูคลิปยอดนิยม" : "ดูเนื้อหาในช่อง"}
             </a>
             <a
               href="#follow"
@@ -32,6 +32,45 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Popular clips */}
+      {clips.length > 0 && (
+        <section id="clips" className="mx-auto w-full max-w-5xl px-6 pt-20">
+          <h2 className="text-3xl font-bold">คลิปยอดนิยม</h2>
+          <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+            คลิปที่คนดูชอบที่สุด เริ่มดูจากตรงนี้ได้เลย
+          </p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {clips.map((c) => (
+              <a
+                key={c.href}
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 transition hover:border-orange-400 hover:shadow-md dark:border-zinc-800"
+              >
+                <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-orange-500 to-amber-400">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-2xl text-orange-600 transition group-hover:scale-110">
+                    ▶
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col gap-2 p-5">
+                  <span className="self-start rounded-full bg-orange-100 px-3 py-0.5 text-xs font-semibold text-orange-700 dark:bg-orange-950 dark:text-orange-300">
+                    {c.platform}
+                  </span>
+                  <h3 className="text-lg font-semibold">{c.title}</h3>
+                  {c.views && (
+                    <p className="text-sm text-zinc-500">{c.views}</p>
+                  )}
+                  <span className="mt-auto pt-2 font-semibold text-orange-600">
+                    ดูคลิป →
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Topics */}
       <section id="topics" className="mx-auto w-full max-w-5xl px-6 py-20">

@@ -37,3 +37,21 @@ export const topics = [
     body: "แรงบันดาลใจ เรื่องเล่าระหว่างทาง และการวิ่งเพื่อสุขภาพใจไปพร้อมกับร่างกาย",
   },
 ];
+
+// คลิปยอดนิยม — เพิ่ม/ลบได้ตามต้องการ (แนะนำ 2–6 คลิป)
+// platform: "TikTok" | "Facebook" | "YouTube" | "Instagram"
+// title: ชื่อคลิปที่จะโชว์บนการ์ด, views: ยอดวิว (เว้นว่าง "" ถ้าไม่อยากโชว์)
+export const clips = [
+  {
+    platform: "Facebook",
+    title: "คลิปยอดนิยม #1",
+    views: "",
+    href: "https://www.facebook.com/share/v/1VRsbk49Gm/",
+  },
+  {
+    platform: "Facebook",
+    title: "คลิปยอดนิยม #2",
+    views: "",
+    href: "https://www.facebook.com/share/r/1DfcqhVj75/",
+  },
+];
