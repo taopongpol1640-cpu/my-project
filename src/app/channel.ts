@@ -44,13 +44,13 @@ export const topics = [
 export const clips = [
   {
     platform: "Facebook",
-    title: "วิ่ง 5K ครั้งแรก",
+    title: "Cadence รอบขาที่ใช่ วิ่งสบายขึ้น",
     views: "",
     href: "https://www.facebook.com/share/v/1VRsbk49Gm/",
   },
   {
     platform: "Facebook",
-    title: "รีวิวรองเท้าวิ่ง",
+    title: "แผนซ้อมไปวิ่ง 21K",
     views: "",
     href: "https://www.facebook.com/share/r/1DfcqhVj75/",
   },

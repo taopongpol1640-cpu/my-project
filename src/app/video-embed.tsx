@@ -34,7 +34,7 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
         className="h-full w-full object-cover opacity-90 transition group-hover:opacity-100"
       />
       <span className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-2xl text-orange-600 shadow-lg transition group-hover:scale-110">
-        ▶
+        <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-current" aria-hidden><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
       </span>
     </button>
   );

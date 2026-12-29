@@ -76,7 +76,7 @@ export default function Home() {
               >
                 <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-orange-500 to-amber-400">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-2xl text-orange-600 transition group-hover:scale-110">
-                    ▶
+                    <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-current" aria-hidden><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col gap-2 p-5">
