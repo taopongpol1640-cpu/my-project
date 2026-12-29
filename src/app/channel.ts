@@ -51,13 +51,13 @@ export const topics = [
 export const clips = [
   {
     platform: "Facebook",
-    title: "คำนวณเพซ 5K ด้วยสูตร Riegel",
+    title: "Cadence รอบขาที่ใช่ วิ่งสบายขึ้น",
     views: "",
     href: "https://www.facebook.com/share/v/1VRsbk49Gm/",
   },
   {
     platform: "Facebook",
-    title: "ท่าบอดี้เวทกล้ามเนื้อส่วนล่าง",
+    title: "แผนซ้อมไปวิ่ง 21K",
     views: "",
     href: "https://www.facebook.com/share/r/1DfcqhVj75/",
   },
@@ -74,11 +74,11 @@ export const latestVideos: {
   {
     platform: "TikTok",
     id: "7720657478211652865",
-    title: "Cadence รอบขาที่ใช่ วิ่งสบายขึ้น",
+    title: "คำนวณเพซ 5K ด้วยสูตร Riegel",
   },
   {
     platform: "YouTube",
     id: "iLMSIaLs2YE",
-    title: "แผนซ้อมไปวิ่ง 21K",
+    title: "ท่าบอดี้เวทกล้ามเนื้อส่วนล่าง",
   },
 ];
