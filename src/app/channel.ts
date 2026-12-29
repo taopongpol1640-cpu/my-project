@@ -74,11 +74,11 @@ export const latestVideos: {
   {
     platform: "TikTok",
     id: "7720657478211652865",
-    title: "คลิปล่าสุดจาก TikTok",
+    title: "Cadence รอบขาที่ใช่ วิ่งสบายขึ้น",
   },
   {
     platform: "YouTube",
     id: "iLMSIaLs2YE",
-    title: "คลิปล่าสุดจาก YouTube",
+    title: "แผนซ้อมไปวิ่ง 21K",
   },
 ];
