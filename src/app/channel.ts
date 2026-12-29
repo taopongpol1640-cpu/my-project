@@ -7,12 +7,19 @@ export const channel = {
   tagline: "วิ่งสบาย ใจดี มีความสุขทุกก้าว",
   intro:
     "ช่องเล่าเรื่องการวิ่งแบบเป็นกันเอง ทั้งเทคนิค ประสบการณ์ซ้อม และกำลังใจสำหรับนักวิ่งทุกระดับ ตั้งแต่ก้าวแรกจนถึงเส้นชัย",
+  // followers: ยอดผู้ติดตาม แสดงในหน้าติดต่องาน เช่น "12.5K" (เว้นว่าง "" ถ้าไม่อยากโชว์)
   socials: [
-    { label: "TikTok", href: "https://www.tiktok.com/@tawanstore" },
-    { label: "Facebook", href: "https://www.facebook.com/share/1HX3YcYAVE/" },
-    { label: "YouTube", href: "https://www.youtube.com/@taopp6223" },
-    { label: "Instagram", href: "https://www.instagram.com/taofakerunner/" },
+    { label: "TikTok", href: "https://www.tiktok.com/@tawanstore", followers: "" },
+    { label: "Facebook", href: "https://www.facebook.com/share/1HX3YcYAVE/", followers: "" },
+    { label: "YouTube", href: "https://www.youtube.com/@taopp6223", followers: "" },
+    { label: "Instagram", href: "https://www.instagram.com/taofakerunner/", followers: "" },
   ],
+  // ช่องทางติดต่องาน
+  line: {
+    id: "taopongpong",
+    href: "https://line.me/ti/p/wsmZYV8eHE",
+    qr: "/contact/line-qr.png",
+  },
 };
 
 export const topics = [

@@ -209,11 +209,22 @@ export default function Home() {
           ) : (
             <p className="text-sm text-zinc-500">เร็ว ๆ นี้</p>
           )}
+          <p className="pt-4 text-zinc-600 dark:text-zinc-400">
+            แบรนด์ที่อยากร่วมงาน{" "}
+            <Link href="/contact" className="font-semibold text-orange-600 hover:underline">
+              ติดต่องานรีวิวได้ที่นี่ →
+            </Link>
+          </p>
         </div>
       </section>
 
-      <footer className="py-8 text-center text-sm text-zinc-500">
-        © {channel.name}
+      <footer className="flex flex-col items-center gap-3 py-8 text-sm text-zinc-500">
+        <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-semibold">
+          <Link href="/articles" className="hover:text-orange-600">บทความ</Link>
+          <Link href="/gear" className="hover:text-orange-600">ของที่ใช้จริง</Link>
+          <Link href="/contact" className="hover:text-orange-600">ติดต่องานรีวิว</Link>
+        </nav>
+        <p>© {channel.name}</p>
       </footer>
     </main>
   );
