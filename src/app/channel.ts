@@ -55,3 +55,12 @@ export const clips = [
     href: "https://www.facebook.com/share/r/1DfcqhVj75/",
   },
 ];
+
+// คลิปล่าสุด — เล่นได้ในหน้าเว็บเลย (ตอนนี้รองรับ YouTube และ YouTube Shorts)
+// youtubeId: รหัสคลิป เช่น ลิงก์ youtube.com/shorts/iLMSIaLs2YE → "iLMSIaLs2YE"
+export const latestVideos = [
+  {
+    title: "คลิปล่าสุดจาก YouTube",
+    youtubeId: "iLMSIaLs2YE",
+  },
+];

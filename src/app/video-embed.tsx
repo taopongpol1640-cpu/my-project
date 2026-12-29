@@ -1,0 +1,41 @@
+"use client";
+
+import { useState } from "react";
+
+// ตัวเล่นวิดีโอแบบโหลดทีหลัง: แสดงภาพปกก่อน กดแล้วค่อยโหลดตัวเล่นจริง
+// ทำให้หน้าเว็บโหลดเร็วแม้จะมีหลายคลิป
+export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
+  const [playing, setPlaying] = useState(false);
+
+  if (playing) {
+    return (
+      <iframe
+        className="h-full w-full"
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1`}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => setPlaying(true)}
+      aria-label={`เล่นคลิป ${title}`}
+      className="group relative h-full w-full bg-black"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+        alt=""
+        loading="lazy"
+        className="h-full w-full object-cover opacity-90 transition group-hover:opacity-100"
+      />
+      <span className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-2xl text-orange-600 shadow-lg transition group-hover:scale-110">
+        ▶
+      </span>
+    </button>
+  );
+}

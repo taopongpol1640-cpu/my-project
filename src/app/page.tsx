@@ -1,4 +1,5 @@
-import { channel, clips, topics } from "./channel";
+import { channel, clips, latestVideos, topics } from "./channel";
+import { YouTubeEmbed } from "./video-embed";
 
 export default function Home() {
   const socials = channel.socials.filter((s) => s.href);
@@ -32,6 +33,26 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Latest videos */}
+      {latestVideos.length > 0 && (
+        <section id="latest" className="mx-auto w-full max-w-5xl px-6 pt-20">
+          <h2 className="text-3xl font-bold">คลิปล่าสุด</h2>
+          <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+            กดเล่นดูได้ที่นี่เลย
+          </p>
+          <div className="mt-10 flex flex-wrap gap-6">
+            {latestVideos.map((v) => (
+              <div key={v.youtubeId} className="w-full max-w-[320px]">
+                <div className="aspect-[9/16] overflow-hidden rounded-2xl">
+                  <YouTubeEmbed id={v.youtubeId} title={v.title} />
+                </div>
+                <h3 className="mt-3 font-semibold">{v.title}</h3>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Popular clips */}
       {clips.length > 0 && (
