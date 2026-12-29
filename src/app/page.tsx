@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { articles, formatThaiDate } from "./articles/data";
 import { channel, clips, latestVideos, topics } from "./channel";
 import { TikTokEmbed, YouTubeEmbed } from "./video-embed";
 
@@ -118,6 +120,43 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* Articles */}
+      {articles.length > 0 && (
+        <section id="articles" className="mx-auto w-full max-w-5xl px-6 pb-20">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-bold">บทความทิปวิ่ง</h2>
+              <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+                อ่านสรุปจากคลิปแบบละเอียด
+              </p>
+            </div>
+            <Link href="/articles" className="shrink-0 font-semibold text-orange-600 hover:underline">
+              ทั้งหมด →
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            {[...articles]
+              .sort((a, b) => b.date.localeCompare(a.date))
+              .slice(0, 4)
+              .map((a) => (
+                <Link
+                  key={a.slug}
+                  href={`/articles/${a.slug}`}
+                  className="rounded-2xl border border-zinc-200 p-6 transition hover:border-orange-400 hover:shadow-md dark:border-zinc-800"
+                >
+                  <p className="text-sm text-zinc-500">
+                    {formatThaiDate(a.date)} · อ่าน {a.readMinutes} นาที
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold">{a.title}</h3>
+                  <p className="mt-2 line-clamp-2 text-zinc-600 dark:text-zinc-400">
+                    {a.description}
+                  </p>
+                </Link>
+              ))}
+          </div>
+        </section>
+      )}
 
       {/* Follow */}
       <section id="follow" className="bg-zinc-100 dark:bg-zinc-900">
