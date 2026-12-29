@@ -4,6 +4,8 @@
 export const channel = {
   name: "เต๋านักวิ่งจิตดี",
   siteUrl: "https://my-project-dusky-nine-81.vercel.app",
+  // รหัสยืนยันเว็บจาก Google Search Console (ค่า content ของแท็ก meta) เว้นว่างถ้ายังไม่มี
+  googleSiteVerification: "",
   tagline: "วิ่งสบาย ใจดี มีความสุขทุกก้าว",
   intro:
     "ช่องเล่าเรื่องการวิ่งแบบเป็นกันเอง ทั้งเทคนิค ประสบการณ์ซ้อม และกำลังใจสำหรับนักวิ่งทุกระดับ ตั้งแต่ก้าวแรกจนถึงเส้นชัย",
