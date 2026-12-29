@@ -9,10 +9,10 @@ export const channel = {
     "ช่องเล่าเรื่องการวิ่งแบบเป็นกันเอง ทั้งเทคนิค ประสบการณ์ซ้อม และกำลังใจสำหรับนักวิ่งทุกระดับ ตั้งแต่ก้าวแรกจนถึงเส้นชัย",
   // followers: ยอดผู้ติดตาม แสดงในหน้าติดต่องาน เช่น "12.5K" (เว้นว่าง "" ถ้าไม่อยากโชว์)
   socials: [
-    { label: "TikTok", href: "https://www.tiktok.com/@tawanstore", followers: "" },
-    { label: "Facebook", href: "https://www.facebook.com/share/1HX3YcYAVE/", followers: "" },
-    { label: "YouTube", href: "https://www.youtube.com/@taopp6223", followers: "" },
-    { label: "Instagram", href: "https://www.instagram.com/taofakerunner/", followers: "" },
+    { label: "TikTok", href: "https://www.tiktok.com/@tawanstore", followers: "2.3 พัน" },
+    { label: "Facebook", href: "https://www.facebook.com/share/1HX3YcYAVE/", followers: "9.3 พัน" },
+    { label: "YouTube", href: "https://www.youtube.com/@taopp6223", followers: "378" },
+    { label: "Instagram", href: "https://www.instagram.com/taofakerunner/", followers: "1.1 พัน" },
   ],
   // ช่องทางติดต่องาน
   line: {
