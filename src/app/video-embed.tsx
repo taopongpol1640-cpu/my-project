@@ -39,3 +39,17 @@ export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
     </button>
   );
 }
+
+// ตัวเล่น TikTok แบบ iframe ทางการ (tiktok.com/player/v1) โหลดเมื่อเลื่อนมาใกล้เท่านั้น
+export function TikTokEmbed({ id, title }: { id: string; title: string }) {
+  return (
+    <iframe
+      className="h-full w-full bg-black"
+      src={`https://www.tiktok.com/player/v1/${id}?rel=0&description=0`}
+      title={title}
+      loading="lazy"
+      allow="encrypted-media; fullscreen; picture-in-picture"
+      allowFullScreen
+    />
+  );
+}

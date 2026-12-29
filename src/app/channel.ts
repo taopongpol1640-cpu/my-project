@@ -56,11 +56,22 @@ export const clips = [
   },
 ];
 
-// คลิปล่าสุด — เล่นได้ในหน้าเว็บเลย (ตอนนี้รองรับ YouTube และ YouTube Shorts)
-// youtubeId: รหัสคลิป เช่น ลิงก์ youtube.com/shorts/iLMSIaLs2YE → "iLMSIaLs2YE"
-export const latestVideos = [
+// คลิปล่าสุด — เล่นได้ในหน้าเว็บเลย
+// YouTube: id คือรหัสคลิป เช่น youtube.com/shorts/iLMSIaLs2YE → "iLMSIaLs2YE"
+// TikTok:  id คือตัวเลขท้ายลิงก์เต็ม เช่น tiktok.com/@ชื่อ/video/7720657478211652865
+export const latestVideos: {
+  platform: "YouTube" | "TikTok";
+  id: string;
+  title: string;
+}[] = [
   {
+    platform: "TikTok",
+    id: "7720657478211652865",
+    title: "คลิปล่าสุดจาก TikTok",
+  },
+  {
+    platform: "YouTube",
+    id: "iLMSIaLs2YE",
     title: "คลิปล่าสุดจาก YouTube",
-    youtubeId: "iLMSIaLs2YE",
   },
 ];

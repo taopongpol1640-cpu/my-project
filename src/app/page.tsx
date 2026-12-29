@@ -1,5 +1,5 @@
 import { channel, clips, latestVideos, topics } from "./channel";
-import { YouTubeEmbed } from "./video-embed";
+import { TikTokEmbed, YouTubeEmbed } from "./video-embed";
 
 export default function Home() {
   const socials = channel.socials.filter((s) => s.href);
@@ -43,9 +43,13 @@ export default function Home() {
           </p>
           <div className="mt-10 flex flex-wrap gap-6">
             {latestVideos.map((v) => (
-              <div key={v.youtubeId} className="w-full max-w-[320px]">
+              <div key={v.id} className="w-full max-w-[320px]">
                 <div className="aspect-[9/16] overflow-hidden rounded-2xl">
-                  <YouTubeEmbed id={v.youtubeId} title={v.title} />
+                  {v.platform === "TikTok" ? (
+                    <TikTokEmbed id={v.id} title={v.title} />
+                  ) : (
+                    <YouTubeEmbed id={v.id} title={v.title} />
+                  )}
                 </div>
                 <h3 className="mt-3 font-semibold">{v.title}</h3>
               </div>
