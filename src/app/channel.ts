@@ -9,7 +9,7 @@ export const channel = {
   socials: [
     { label: "TikTok", href: "https://www.tiktok.com/@tawanstore" },
     { label: "Facebook", href: "https://www.facebook.com/share/1HX3YcYAVE/" },
-    { label: "YouTube", href: "" },
+    { label: "YouTube", href: "https://www.youtube.com/@taopp6223" },
     { label: "Instagram", href: "" },
   ],
 };
