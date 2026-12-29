@@ -7,7 +7,7 @@ export const channel = {
   intro:
     "ช่องเล่าเรื่องการวิ่งแบบเป็นกันเอง ทั้งเทคนิค ประสบการณ์ซ้อม และกำลังใจสำหรับนักวิ่งทุกระดับ ตั้งแต่ก้าวแรกจนถึงเส้นชัย",
   socials: [
-    { label: "TikTok", href: "" },
+    { label: "TikTok", href: "https://www.tiktok.com/@tawanstore" },
     { label: "Facebook", href: "" },
     { label: "YouTube", href: "" },
     { label: "Instagram", href: "" },
