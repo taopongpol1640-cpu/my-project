@@ -15,6 +15,15 @@ export type GearItem = {
 
 export const gear: GearItem[] = [
   {
+    name: "VICTORY V-FIT Marathon",
+    category: "กางเกงวิ่ง",
+    note: "กางเกงรัดกล้ามเนื้อขาสั้น มีกระเป๋าข้างใส่มือถือ เชือกผูกเอว ไซซ์ S–3XL มี 4 สี",
+    image: "/gear/victory-v-fit-marathon.jpg",
+    buyLabel: "ดูราคาที่ Shopee",
+    buyHref: "https://s.shopee.co.th/1LiV9d5Re6",
+    reviewHref: "https://www.tiktok.com/@tawanstore/video/7674158200047832341",
+  },
+  {
     name: "Black Shark RUN",
     category: "นาฬิกาวิ่ง",
     note: "เบา ใส่วิ่งยาวไม่รำคาญ แบตอึด",
