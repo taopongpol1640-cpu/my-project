@@ -13,7 +13,7 @@ export const channel = {
   socials: [
     { label: "TikTok", href: "https://www.tiktok.com/@tawanstore", followers: "2.3 พัน" },
     { label: "Facebook", href: "https://www.facebook.com/share/1HX3YcYAVE/", followers: "9.3 พัน" },
-    { label: "YouTube", href: "https://www.youtube.com/@taopp6223", followers: "378" },
+    { label: "YouTube", href: "https://www.youtube.com/@taorungoodmind", followers: "378" },
     { label: "Instagram", href: "https://www.instagram.com/taofakerunner/", followers: "1.2 พัน" },
   ],
   // ช่องทางติดต่องาน
