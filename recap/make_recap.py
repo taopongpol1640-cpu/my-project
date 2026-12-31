@@ -115,6 +115,7 @@ def main():
     ap.add_argument("--intro", type=float, default=5.87, help="ความยาวช่วงอินโทร (วินาที)")
     ap.add_argument("--list", help="ไฟล์รายชื่อช็อตเรียงตามลำดับ บรรทัดละไฟล์ (ไม่ใส่ = ใช้ทุกไฟล์เรียงตามชื่อ)")
     ap.add_argument("--grid", help="ไฟล์รายชื่อรูปสำหรับตารางอินโทร (ไม่ใส่ = ใช้รูปเดียวกับช็อต)")
+    ap.add_argument("--durations", help="ไฟล์ความยาวแต่ละช็อต (วินาที) บรรทัดละค่า เรียงตาม --list ใช้แทน --beat")
     ap.add_argument("--hold-last", type=float, default=0.0, help="ค้างภาพสุดท้ายนานกี่วินาที (0 = เท่าบีต)")
     a = ap.parse_args()
 
@@ -137,12 +138,17 @@ def main():
         parts = [build_intro(thumbs, a.year, tmp, a.intro)]
         print("กำลังตัดช็อตเต็มจอ...")
         last = len(files) - 1
-        parts += [build_shot(p, tmp, i, a.hold_last if (i == last and a.hold_last) else a.beat)
-                  for i, p in enumerate(files)]
+        if a.durations:
+            with open(a.durations) as fh:
+                durs = [float(l) for l in fh if l.strip()]
+            if len(durs) != len(files):
+                sys.exit(f"--durations มี {len(durs)} ค่า แต่มีช็อต {len(files)} ไฟล์")
+        else:
+            durs = [a.hold_last if (i == last and a.hold_last) else a.beat for i in range(len(files))]
+        parts += [build_shot(p, tmp, i, d) for i, (p, d) in enumerate(zip(files, durs))]
         lst = os.path.join(tmp, "list.txt")
         with open(lst, "w") as fh:
             fh.writelines(f"file '{p}'\n" for p in parts)
-        durs = [a.hold_last if (i == last and a.hold_last) else a.beat for i in range(len(files))]
         total = a.intro + sum(round(d * FPS) / FPS for d in durs)
         cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst]
         if a.audio:
