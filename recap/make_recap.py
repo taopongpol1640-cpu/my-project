@@ -91,7 +91,7 @@ def build_shot(path, tmp, idx, beat):
     if ext in VID_EXT:
         d = duration(path)
         start = max(0.0, d / 2 - beat / 2)  # เอาช่วงกลางคลิป
-        run(["ffmpeg", "-y", "-ss", f"{start:.3f}", "-i", path, "-t", f"{beat:.3f}", "-an",
+        run(["ffmpeg", "-y", "-ss", f"{start:.3f}", "-i", path, "-frames:v", str(round(beat * FPS)), "-an",
              "-vf", scale, "-c:v", "libx264", "-pix_fmt", "yuv420p", out])
     else:
         # รูปนิ่ง: ซูมเข้าเบาๆ ให้มีการเคลื่อนไหว
@@ -113,22 +113,37 @@ def main():
     ap.add_argument("--year", default="2026")
     ap.add_argument("--beat", type=float, default=0.567, help="วินาทีต่อภาพ (ค่าเริ่มต้นตามเทมเพลต)")
     ap.add_argument("--intro", type=float, default=5.87, help="ความยาวช่วงอินโทร (วินาที)")
+    ap.add_argument("--list", help="ไฟล์รายชื่อช็อตเรียงตามลำดับ บรรทัดละไฟล์ (ไม่ใส่ = ใช้ทุกไฟล์เรียงตามชื่อ)")
+    ap.add_argument("--grid", help="ไฟล์รายชื่อรูปสำหรับตารางอินโทร (ไม่ใส่ = ใช้รูปเดียวกับช็อต)")
+    ap.add_argument("--hold-last", type=float, default=0.0, help="ค้างภาพสุดท้ายนานกี่วินาที (0 = เท่าบีต)")
     a = ap.parse_args()
 
-    files = sorted(os.path.join(a.media_dir, f) for f in os.listdir(a.media_dir)
-                   if os.path.splitext(f)[1].lower() in IMG_EXT | VID_EXT)
+    def read_list(path):
+        with open(path) as fh:
+            names = [l.strip() for l in fh if l.strip() and not l.startswith("#")]
+        return [os.path.join(a.media_dir, n) for n in names]
+
+    if a.list:
+        files = read_list(a.list)
+    else:
+        files = sorted(os.path.join(a.media_dir, f) for f in os.listdir(a.media_dir)
+                       if os.path.splitext(f)[1].lower() in IMG_EXT | VID_EXT)
+    grid_files = read_list(a.grid) if a.grid else files
     if not files:
         sys.exit("ไม่พบรูปหรือวิดีโอในโฟลเดอร์")
     with tempfile.TemporaryDirectory() as tmp:
         print(f"สื่อ {len(files)} ไฟล์ → กำลังทำอินโทร...")
-        thumbs = [thumb(p, tmp, i) for i, p in enumerate(files)]
+        thumbs = [thumb(p, tmp, i) for i, p in enumerate(grid_files)]
         parts = [build_intro(thumbs, a.year, tmp, a.intro)]
         print("กำลังตัดช็อตเต็มจอ...")
-        parts += [build_shot(p, tmp, i, a.beat) for i, p in enumerate(files)]
+        last = len(files) - 1
+        parts += [build_shot(p, tmp, i, a.hold_last if (i == last and a.hold_last) else a.beat)
+                  for i, p in enumerate(files)]
         lst = os.path.join(tmp, "list.txt")
         with open(lst, "w") as fh:
             fh.writelines(f"file '{p}'\n" for p in parts)
-        total = a.intro + len(files) * round(a.beat * FPS) / FPS
+        durs = [a.hold_last if (i == last and a.hold_last) else a.beat for i in range(len(files))]
+        total = a.intro + sum(round(d * FPS) / FPS for d in durs)
         cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst]
         if a.audio:
             cmd += ["-i", a.audio, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k",
