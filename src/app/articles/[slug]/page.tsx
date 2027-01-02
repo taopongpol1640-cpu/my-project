@@ -47,7 +47,11 @@ function BlockView({ block }: { block: Block }) {
         </p>
       );
     case "calculator":
-      return <RiegelCalculator />;
+      return (
+        <div id="calculator" className="scroll-mt-6">
+          <RiegelCalculator />
+        </div>
+      );
     case "link":
       return block.href.startsWith("/") ? (
         <Link

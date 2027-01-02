@@ -28,7 +28,7 @@ export default function GearPage() {
         บางลิงก์ในหน้านี้เป็นลิงก์ affiliate ถ้าซื้อผ่านลิงก์ ช่องจะได้ค่าคอมมิชชันเล็กน้อย
         โดยคุณจ่ายราคาเท่าเดิม ขอบคุณที่ช่วยสนับสนุนช่องนะครับ 🧡
       </p>
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
         {gear.map((item) => (
           <GearCard key={item.name} item={item} />
         ))}
