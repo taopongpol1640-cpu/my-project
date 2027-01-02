@@ -84,3 +84,24 @@ export const latestVideos: {
     title: "ท่าบอดี้เวทกล้ามเนื้อส่วนล่าง",
   },
 ];
+
+// ใช้ตั้งค่าตัวอย่างลิงก์ตอนแชร์ (Open Graph) ของแต่ละหน้า
+export function pageOpenGraph(title: string, description: string, url: string) {
+  return {
+    title,
+    description,
+    url,
+    siteName: channel.name,
+    locale: "th_TH",
+    type: "website" as const,
+    images: [shareImage],
+  };
+}
+
+// รูปตัวอย่างลิงก์ตอนแชร์ (ไฟล์ public/share.png ขนาด 1200x630)
+export const shareImage = {
+  url: "/share.png",
+  width: 1200,
+  height: 630,
+  alt: `${channel.name} — ${channel.tagline}`,
+};

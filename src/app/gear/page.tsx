@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { channel } from "../channel";
+import { channel, pageOpenGraph } from "../channel";
 import { gear } from "./data";
 import { GearCard } from "./gear-card";
 
+const title = `ของที่ใช้จริง | ${channel.name}`;
+const description = `รวมอุปกรณ์วิ่งที่ ${channel.name} ใช้และรีวิว พร้อมลิงก์ซื้อและคลิปรีวิว`;
+
 export const metadata: Metadata = {
-  title: `ของที่ใช้จริง | ${channel.name}`,
-  description: `รวมอุปกรณ์วิ่งที่ ${channel.name} ใช้และรีวิว พร้อมลิงก์ซื้อและคลิปรีวิว`,
+  title,
+  description,
+  alternates: { canonical: "/gear" },
+  openGraph: pageOpenGraph(title, description, "/gear"),
 };
 
 export default function GearPage() {

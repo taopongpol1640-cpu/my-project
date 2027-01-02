@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { channel } from "../channel";
+import { channel, pageOpenGraph } from "../channel";
 import { gear } from "../gear/data";
 
+const title = `ติดต่องานรีวิว | ${channel.name}`;
+const description = `ร่วมงานกับ ${channel.name} รับรีวิวคลิปสั้นสินค้ากีฬาวิ่งและอุปกรณ์กีฬา ติดต่อทาง LINE`;
+
 export const metadata: Metadata = {
-  title: `ติดต่องานรีวิว | ${channel.name}`,
-  description: `ร่วมงานกับ ${channel.name} รับรีวิวคลิปสั้นสินค้ากีฬาวิ่งและอุปกรณ์กีฬา ติดต่อทาง LINE`,
+  title,
+  description,
+  alternates: { canonical: "/contact" },
+  openGraph: pageOpenGraph(title, description, "/contact"),
 };
 
 const services = [

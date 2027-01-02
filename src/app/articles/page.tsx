@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { channel } from "../channel";
+import { channel, pageOpenGraph } from "../channel";
 import { articles, formatThaiDate } from "./data";
 
+const title = `บทความทิปวิ่ง | ${channel.name}`;
+const description = "รวมบทความทิปการวิ่ง เทคนิคการซ้อม และเรื่องเล่าจากช่อง " + channel.name;
+
 export const metadata: Metadata = {
-  title: `บทความทิปวิ่ง | ${channel.name}`,
-  description: "รวมบทความทิปการวิ่ง เทคนิคการซ้อม และเรื่องเล่าจากช่อง " + channel.name,
+  title,
+  description,
+  alternates: { canonical: "/articles" },
+  openGraph: pageOpenGraph(title, description, "/articles"),
 };
 
 export default function ArticlesPage() {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Prompt } from "next/font/google";
-import { channel } from "./channel";
+import { channel, shareImage } from "./channel";
 import "./globals.css";
 
 const prompt = Prompt({
@@ -20,8 +21,9 @@ export const metadata: Metadata = {
     siteName: channel.name,
     locale: "th_TH",
     type: "website",
+    images: [shareImage],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: [shareImage.url] },
   ...(channel.googleSiteVerification && {
     verification: { google: channel.googleSiteVerification },
   }),
@@ -30,7 +32,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="th" className={`${prompt.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

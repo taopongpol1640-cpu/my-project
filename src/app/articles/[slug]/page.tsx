@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { channel } from "../../channel";
+import { channel, shareImage } from "../../channel";
 import { articles, formatThaiDate, getArticle, type Block } from "../data";
 import { RiegelCalculator } from "../riegel-calculator";
 
@@ -26,7 +26,11 @@ export async function generateMetadata({
       type: "article",
       url: `/articles/${a.slug}`,
       publishedTime: a.date,
+      siteName: channel.name,
+      locale: "th_TH",
+      images: [shareImage],
     },
+    alternates: { canonical: `/articles/${a.slug}` },
   };
 }
 
@@ -145,8 +149,30 @@ export default async function ArticlePage({
   const a = getArticle(slug);
   if (!a) notFound();
 
+  const url = `${channel.siteUrl}/articles/${a.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    datePublished: a.date,
+    dateModified: a.date,
+    inLanguage: "th",
+    mainEntityOfPage: url,
+    url,
+    image: `${channel.siteUrl}${shareImage.url}`,
+    author: { "@type": "Person", name: channel.name, url: channel.siteUrl },
+    publisher: { "@type": "Person", name: channel.name, url: channel.siteUrl },
+  };
+
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Link href="/articles" className="text-sm font-semibold text-orange-600 hover:underline">
         ← บทความทั้งหมด
       </Link>
